@@ -1,0 +1,19 @@
+Column	Description	Value	Meaning
+drugId	Open Targets molecule identifier (ChEMBL), parent compound (salt forms mapped to their parent)	CHEMBLxxxx	
+drug_name	Drug name (Open Targets drug_molecule)	text	
+targetId	Target gene, stable Ensembl identifier	ENSGxxxx	
+gene_name	Target gene symbol (GENCODE v44, autosomal protein-coding)	text	
+maxClinicalStage_rec	Highest clinical development stage of the drug for IBD, Crohn's disease or ulcerative colitis, recoded	1	Phase 1 (incl. early phase 1): safety
+		2	Phase 2 (incl. phase 1/2): efficacy and dosing
+		3	Phase 3 (incl. phase 2/3): large-scale efficacy
+		4	Approved
+phase_3_4	Drug at clinical development stage >= 3	0	stage lower than 3
+		1	stage 3 or 4
+study_support	Target gene supported by our study: a core candidate effector gene (coloc rank 1, exonic or MR; Table S8)	0	No
+		1	Yes
+complex_support	Target gene not a core gene, but in a CORUM protein complex with a core gene	0	No
+		1	Yes
+complex_core_genes	Core gene(s) the target shares a protein complex with	GENE|GENE|...	| separated; NA when complex_support = 0
+complex_support_max5	As complex_support, counting only CORUM complexes of up to five subunits (the definition of supported targets used in the text: study_support or complex_support_max5)	0	No
+		1	Yes
+complex_core_genes_max5	Core gene(s) the target shares a protein complex of up to five subunits with	GENE|GENE|...	| separated; NA when complex_support_max5 = 0

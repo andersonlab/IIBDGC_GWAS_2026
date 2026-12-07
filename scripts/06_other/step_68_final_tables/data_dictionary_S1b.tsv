@@ -1,0 +1,25 @@
+Column	Description	Value	Meaning
+array	Array group as analysed (Tier 1: samples of all its studies imputed and analysed together) or Tier 2 dataset	illumina370|affymetrix6|humanomniexpress|affymetrix500|humancoreexome|humanomni1|quad610|gsa|illuminaexome	Tier 1 array groups (the batches of each are in Table S1a, array_group_merged)
+		UK Biobank|IBD-BioResource (+ Interval Controls)	Tier 2 datasets (summary statistics)
+tier	Data tier	Tier 1	individual-level genotypes, QC'd and imputed in this study
+		Tier 2	summary statistics only
+ancestry	Ancestry of the analysed samples	European|South Asian	
+cohorts	Cohorts / batches analysed in this array group (Table S1a)	text	; separated
+imputation_panel	Imputation reference panel	text	
+n_samples_postqc_preimp	European samples of the array group after QC and deduplication, before imputation	integer	NA for Tier 2
+n_variants_postqc_preimp	Variants genotyped in all studies of the array group after QC (the imputation input)	integer	NA for Tier 2
+n_no_pheno	Samples excluded without phenotype	integer	NA for Tier 2
+n_finnish	Samples of Finnish studies excluded (overlap with FinnGen)	integer	NA for Tier 2
+n_duplicates	Samples excluded as duplicates of a sample kept in another study	integer	NA for Tier 2
+n_jh	Johns Hopkins samples excluded	integer	NA for Tier 2
+n_related	Relatives (kinship > 0.177) excluded across array groups, kept on the higher-priority array	integer	NA for Tier 2
+n_sex0	Samples with undetermined sex excluded	integer	NA for Tier 2
+n_analysed	Samples in the IBD association analysis (cases + controls)	integer	Tier 2: as used in the meta-analysis
+n_[ibd|cd|uc]_cases	Analysed cases: IBD, Crohn's disease or ulcerative colitis	integer	Tier 2: as used in the meta-analysis; NA if the phenotype was not analysed
+n_[ibd|cd|uc]_controls	Analysed controls in the IBD, Crohn's disease or ulcerative colitis analysis	integer	Tier 2: as used in the meta-analysis; NA if the phenotype was not analysed
+n_female	Analysed females (IBD analysis)	integer	NA if not available
+n_male	Analysed males (IBD analysis)	integer	NA if not available
+n_variants_regenie_step1	Variants in REGENIE step 1 (genotyped, post-QC, LD-pruned)	integer	NA if not available
+n_variants_postimp_[ibd|cd|uc]	Imputed variants tested in REGENIE step 2 for IBD, CD or UC (INFO >= 0.4, MAF >= 0.001, HWE)	integer	NA if not available or the phenotype was not analysed
+lambda_gc_[ibd|cd|uc]	Genomic inflation factor (lambda GC) for IBD, CD or UC	numeric	NA if not available
+lambda_gc1000_[ibd|cd|uc]	Lambda GC scaled to 1,000 cases and 1,000 controls	numeric	NA if not available

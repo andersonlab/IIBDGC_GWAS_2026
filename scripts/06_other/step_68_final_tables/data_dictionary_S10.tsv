@@ -1,0 +1,12 @@
+Column	Description	Value	Meaning
+MarkerName	Lead variant of the independent signal	chr[1-22]:position:A1:A2	chromosome, build 38 position, allele 1 (reference) and allele 2 (alternative)
+phenotype	Phenotype assignment of the signal by likelihood modelling	CD	associated with CD only
+		UC	associated with UC only
+		IBD_unsaturated	associated with CD and UC, no evidence for different effect sizes
+		IBD_saturated	associated with CD and UC, evidence for different effect sizes
+exonic_variant_in_ld	Exonic variant validated by IIBDGC WES assigned to the signal: in LD with the lead variant (r2 >= 0.6), or in a fine-mapping credible set and assigned to the lead variant of the same region with the highest LD (see exonic_variant_in_ld_assignment)	MarkerName|MarkerName|LD_r2	exonic variant, lead variant and their LD r2 (e.g. chr12:40426406:G:A|chr12:40426830:T:G|0.999); several exonic variants separated by ;
+exonic_variant_in_ld_gene_aac	Gene and amino acid change of the exonic variant	GENE:amino acid change	e.g. NXPE1:G353R; several separated by ;, in the order of exonic_variant_in_ld; NA = not available
+exonic_variant_in_ld_status	Whether the exonic variant was reported as associated with IBD before this study (as classified by the IIBDGC exome sequencing study)	Reported_variant	previously reported as associated with IBD
+		Novel_variant	not previously reported as associated with IBD; several separated by ;, in the order of exonic_variant_in_ld
+exonic_variant_in_ld_assignment	How each exonic variant was assigned to the signal	LD	the exonic variant is the lead variant or in LD with it (r2 >= 0.6)
+		fine_mapping_credible_set	the exonic variant is in a fine-mapping credible set but in LD with no lead variant at r2 >= 0.6; assigned to the lead variant of the same region with the highest LD (HGFAC:R509H, BTBD8:V60I); several separated by ;, in the order of exonic_variant_in_ld

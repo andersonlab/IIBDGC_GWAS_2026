@@ -1,0 +1,71 @@
+cohort	ancestry	sharable_data	array	array_group	tier	build	n_variants_preqc	n_samples_preqc	qc_study	subcohort_fam	note	reference	t2_n_ibd_cases	t2_n_controls	t2_n_cd_cases	t2_n_uc_cases	imputation_panel	t2_n_cd_controls	t2_n_uc_controls
+Belgian (Old GWAS)	European (BEL,FRA)	Genotypes	Illumina Infinium 317	illumina370	Tier 1	NCBI35 (hg17)	302789	1417	belgium_inf1_old_gwas								TOPMed		
+Belgian (Old GWAS)	European (BEL,FRA)	Genotypes	Illumina Infinium 317	illumina370	Tier 1	NCBI35 (hg17)	290854	272	belgium_inf2_old_gwas								TOPMed		
+SWEDISH (Old GWAS)	European (SWE)	Genotypes	Illumina Infinium 317 - NO CHRX	illumina370	Tier 1	NCBI36 (hg18)	297031	1264	swedish_uc_old_gwas								TOPMed		
+NIDDK CD (Old GWAS)	European (USA,CAN)	Genotypes	Illumina Infinium 317	illumina370	Tier 1	NCBI35 (hg17)	317503	1792	niddk_old_gwas	niddk_cd_old_gwas/niddk_cd_old_gwas_hg17.fam							TOPMed		
+NIDDK UC (Old GWAS)	European (USA,CAN)	Genotypes	Illumina Infinium 317	illumina370		NCBI36 (hg18)	318236	500	niddk_old_gwas	niddk_uc_old_gwas/niddk_uc_old_gwas_hg18.fam							TOPMed		
+NIDDK UC (Old GWAS)	European (USA,CAN)	Genotypes	Illumina Infinium 550	illumina370		NCBI36 (hg18)	561628	552	niddk_old_gwas	niddk_uc_old_gwas/niddk_uc_old_gwas_hg18.fam							TOPMed		
+German (Old GWAS)	European (DEU)	Genotypes	Affymetrix SNP array 6.0	affymetrix6	Tier 1	NCBI36 (hg18)	934968	2827	german_affy6_old_gwas								TOPMed		
+Norway (Old GWAS)	European (NOR)	Genotypes	Affymetrix SNP array 6.0	affymetrix6	Tier 1	NCBI36 (hg18)	931977	550	norway_affy6_old_gwas								TOPMed		
+ANZIBDC	European (AUS)	Genotypes	Illumina Infinium Human OmniExpressExome-8-v1	humanomniexpress	Tier 1	GRCh37 (hg19)	951117	932	australia_omniexome	australia_2012_omniexome/australia_2012_omniexome_hg19.fam							TOPMed		
+ANZIBDC	European (AUS)	Genotypes	Illumina Infinium Human OmniExpressExome-8-v1	humanomniexpress		GRCh37 (hg19)	964193	378	australia_omniexome	australia_2014_omniexome/australia_2014_omniexome_hg19.fam							TOPMed		
+UKIBDGC	European (GBR)	Genotypes	Affymetrix Human Mapping 500K Array	affymetrix500	Tier 1	GRCh37 (hg19)	469281	4684	gwas1								TOPMed		
+UKIBDGC	European (GBR)	Genotypes	Affymetrix SNP array 6.0	affymetrix6	Tier 1	GRCh37 (hg19)	799264	7778	gwas2								TOPMed		
+UKIBDGC	European (GBR)	Genotypes	Illumina HumanCoreExome-12v1-0	humancoreexome	(Tier 1)	GRCh37 (hg19)	535434	22252	all_hce	gwas3/gwas3_hg19_tmp.fam	GWAS3: cases and controls						TOPMed		
+UKIBDGC	European (GBR)	Genotypes	Illumina InfiniumCoreExome-24v1-1	humancoreexome		GRCh37 (hg19)	557662	2099	all_hce	new_wave/new_wave_hg19.fam	New Wave: cases only						TOPMed		
+UPitt_CCF_Omni1	European (USA)	Genotypes	Illumina HumanOmni1-Quad_v1-0	humanomni1	Tier 1	GRCh37 (hg19)	1138747	2781	pittsburgh_gsa								TOPMed		
+IMIDC_Spain	European (ESP)	Genotypes	Illumina Quad610	quad610	Tier 1	NCBI36 (hg18)	620901	3443	spain_gsa								TOPMed		
+Italian GSA	European (ITA)	Genotypes	GSAMD	gsa	Tier 1	GRCh37 (hg19)	712189	1016	italy_gsa								TOPMed		
+IBDAustria	European (AUT)	Genotypes	GSAMD	gsa	Tier 1	GRCh37 (hg19)	712189	1832	kiel_austria_sibdcs_gsa	kiel_austria_sibdcs_gsa/austria_gsa_hg19.fam							TOPMed		
+SIBDCS	European (CHE)	Genotypes	GSAMD	gsa		GRCh37 (hg19)	712189	2322	kiel_austria_sibdcs_gsa	kiel_austria_sibdcs_gsa/sibdcs_gsa_hg19.fam							TOPMed		
+Kiel_GSA	European (DEU)	Genotypes	GSAMD-24v1-0	gsa		GRCh37 (hg19)	700078	10507	kiel_austria_sibdcs_gsa	kiel_austria_sibdcs_gsa/kiel_foc_gsa_hg19.fam;kiel_austria_sibdcs_gsa/kiel_eze_gsa_hg19.fam;kiel_austria_sibdcs_gsa/kiel_bc_gsa_hg19.fam;kiel_austria_sibdcs_gsa/kiel_ibd_gsa_hg19.fam;kiel_austria_sibdcs_gsa/kiel_hlitm_gsa_hg19.fam							TOPMed		
+1000IBD & PSI-NL	European (NLD)	Genotypes	GSAMD-24v1-0	gsa	Tier 1	GRCh37 (hg19)	700078	4705	netherlands_gsa								TOPMed		
+Slovenia	European (SVN)	Genotypes	GSAMD-24v1-0	gsa	Tier 1	GRCh37 (hg19)	700078	270	slovenia_gsa								TOPMed		
+Sweden IBD	European (SWE)	Genotypes	GSAMD-24v1-0	gsa	Tier 1	GRCh37 (hg19)	700078	574	sweden_gsa								TOPMed		
+Sweden IBD	European (SWE)	Genotypes	GSAMD-24v1-0	gsa		GRCh37 (hg19)	700078	949	sweden_gsa								TOPMed		
+CEDARS GSA	European (USA)	Genotypes	GSAMD-24v1-0	gsa	Tier 1	GRCh37 (hg19)	688032	3123	cedars_gsa								TOPMed		
+Feinstein_GSA NIDDK IBDGC	European (USA)	Genotypes	GSA-CHO-Custom	gsa	Tier 1	GRCh37 (hg19)	710468	8687	niddk_feinstein_gsa								TOPMed		
+Basque_IBD	European (ESP)	Genotypes	GSA	gsa	Tier 1	GRCh37 (hg19)	712189	1523	basque_gsa								TOPMed		
+Lithuanian (LSMU)	European (LTU)	Genotypes	GSA	gsa	Tier 1	GRCh37 (hg19)	687822	2301	lithuania_gsa								TOPMed		
+NIDDK_Broad_GSA	European (USA)	Genotypes	GSAMD-24v1-0	gsa	Tier 1	GRCh37 (hg19)	700078	5531	niddk_broad_gsa								TOPMed		
+NIDDK Cho	European (USA)	Genotypes	GSA	gsa	Tier 1	GRCh37 (hg19)	688032	1786	niddk_cho_gsa								TOPMed		
+NIDDK Duerr	European (USA)	Genotypes	GSA	gsa	Tier 1	GRCh37 (hg19)	688032	1948	niddk_duerr_gsa								TOPMed		
+NIDDK Rioux	European (USA)	Genotypes	GSA	gsa	Tier 1	GRCh37 (hg19)	688032	919	niddk_rioux_gsa								TOPMed		
+NIDDK Silverberg	European (USA)	Genotypes	GSA	gsa	Tier 1	GRCh37 (hg19)	688032	2440	niddk_silverberg_gsa								TOPMed		
+BELGIUM_ULG_Louis	European (BEL)	Genotypes	GSA	gsa	Tier 1	GRCh37 (hg19)	688032	1548	belgium_louis_gsa								TOPMed		
+BELGIUM_ULB_Franchimont	European (BEL)	Genotypes	GSA	gsa	Tier 1	GRCh37 (hg19)	688032	2253	belgium_franchimont_gsa								TOPMed		
+Franchimont	European (BEL)	Genotypes	GSA	gsa	Tier 1	GRCh37 (hg19)	688032	2826	franchimont_gsa								TOPMed		
+BELGIUM_KUL_Vermeire	European (BEL)	Genotypes	GSA	gsa	Tier 1	GRCh37 (hg19)	688032	4111	belgium_vermeire_gsa								TOPMed		
+Vermeire	European (BEL)	Genotypes	GSA	gsa	Tier 1	GRCh37 (hg19)	688032	4851	vermeire_gsa								TOPMed		
+Xavier_PRISM	European (FIN)	Genotypes	GSA	gsa	Tier 1	GRCh37 (hg19)	688032	482	prism_nfe_gsa								TOPMed		
+Xavier_prism	European (FIN)	Genotypes	GSA	gsa	Tier 1	GRCh37 (hg19)	688032	774	xavier_prism_gsa								TOPMed		
+UMiami IBD European Ancestry Cases	European (USA)	Genotypes	GSA	gsa	Tier 1	GRCh37 (hg19)	688032	788	mccauley_gsa								TOPMed		
+Mccauley	European (USA)	Genotypes	GSA	gsa	Tier 1	GRCh37 (hg19)	688032	1642	mccauley_new_gsa								TOPMed		
+Crohn’s & Colitis Foundation’s SPARC IBD	European (USA)	Genotypes	GSA	gsa	Tier 1	GRCh37 (hg19)	688032	2188	ccfa_gsa								TOPMed		
+Lewis_spark	European (USA)	Genotypes	GSA	gsa	Tier 1	GRCh37 (hg19)	688032	2863	lewis_sparc_gsa								TOPMed		
+Bernstein	European (USA)	Genotypes	GSA	gsa	Tier 1	GRCh37 (hg19)	688032	537	bernstein_gsa								TOPMed		
+Pekow_share	European (USA)	Genotypes	GSA	gsa	Tier 1	GRCh37 (hg19)	688032	706	pekow_share_gsa								TOPMed		
+Newberry_share	European (USA)	Genotypes	GSA	gsa	Tier 1	GRCh37 (hg19)	688032	869	newberry_share_gsa								TOPMed		
+Sands_msccr	European (USA)	Genotypes	GSA	gsa	Tier 1	GRCh37 (hg19)	688032	1464	sands_msccr_gsa								TOPMed		
+Rioux_igenomed	European (USA)	Genotypes	GSA	gsa	Tier 1	GRCh37 (hg19)	688032	186	rioux_igenomed_gsa								TOPMed		
+Hyams	European (USA)	Genotypes	GSA	gsa	Tier 1	GRCh37 (hg19)	688032	418	hyams_protect_gsa								TOPMed		
+Xavier_share	European (USA)	Genotypes	GSA	gsa	Tier 1	GRCh37 (hg19)	688032	709	xavier_share_gsa								TOPMed		
+McGovern	European (USA)	Genotypes	GSA	gsa	Tier 1	GRCh37 (hg19)	688032	6088	mcgovern_gsa								TOPMed		
+moayyedi_imagine	European (USA)	Genotypes	GSA	gsa	Tier 1	GRCh37 (hg19)	688032	2550	moayyedi_imagine_gsa								TOPMed		
+Franke	European	Genotypes	GSA	gsa	Tier 1	GRCh37 (hg19)	688032	885	franke_gsa								TOPMed		
+Weersma	European	Genotypes	GSA	gsa	Tier 1	GRCh37 (hg19)	688032	998	weersma_gsa								TOPMed		
+Stampfer_nhs	European	Genotypes	GSA	gsa	Tier 1	GRCh37 (hg19)	688032	1921	stampfer_gsa								TOPMed		
+Xavier_PRISM	European	Genotypes	Illumina InfiniumExome 24v1	Illumina Infinium Exome	Tier 1	GRCh37 (hg19)	243992	874	prism_nfe_gwas								TOPMed		
+Helmsley_prism (Helmsley_PRISM_GWAS-Chip_B1)	European	Genotypes	Illumina InfiniumExome 24v1	Illumina Infinium Exome	Tier 1	GRCh37 (hg19)	243992	874	helmsley_prism_gsa								TOPMed		
+Helmsley_xavier_prism (Helmsley_Xavier_IBD-PRISM_WES_B2)	European	Genotypes	Illumina InfiniumExome 24v1	Illumina Infinium Exome	Tier 1	GRCh37 (hg19)	243992	1335	helmsley_xavier_prism_gsa								TOPMed		
+DAN-IBD_GWAS	European (DNK)	Summary Stats	GSA	gsa	Tier 2	GRCh38 (hg38)	688032	4982					3433	1628	1549	1603	TOPMed	1628	1628
+DeCode	European (ISL)	Summary Stats	WGS, imputed into chiptyped with various Illumina SNP arrays	wgs	Tier 2	GRCh38 (hg38)		372364					6069	357620	870	2548	sequencing data (Icelandic WGS)	348243	369816
+FinnGen (R10)	European (FIN)	Summary Stats			Tier 2	GRCh38 (hg38)		402057				Kurki et al., Nature 2023	9083	392974	2033	5931	sequencing data (Finnish WGS, SISu)	409940	405386
+UK Biobank	European (GBR)	Summary Stats	UK BiLEVE array, UK Biobank Axiom Array	Biobank Axiom Array	Tier 2	GRCh38 (hg38)	419871	420512				Bycroft et al., Nature 2018	8392	412120	1897	4678	TOPMed	412120	412120
+UK Biobank	South Asian	Summary Stats	UK BiLEVE array, UK Biobank Axiom Array	Biobank Axiom Array	Tier 2	GRCh38 (hg38)		6326				Bycroft et al., Nature 2018	160	6166			TOPMed		
+IBD-BioResource (+ Interval Controls)	European (GBR)	Summary Stats	UK Biobank Axiom Array	Biobank Axiom Array	Tier 2	GRCh38 (hg38)	338697	56293					20914	35379	10074	10178	UK10K + 1000 Genomes and HRC (merged)	35379	35379
+IBD-BioResource (+ Interval Controls)	South Asian	Summary Stats	UK Biobank Axiom Array	Biobank Axiom Array	Tier 2	GRCh38 (hg38)		1873					1047	826	379	633	UK10K + 1000 Genomes and HRC (merged)	826	826
+Korean GWAS (KOR1)	Korean (KOR)	Summary Stats	OmniExpressExome Bead Chip, OmniExpress BeadChip. Controls were genotyped using Human Omni1-Quad BeadChip		Tier 2	GRCh38 (hg38)		7607				Liu, Liu, Gao et al., Nat Genet 2023 (PMID 37156999)	3188	4419	1619	1569	TOPMed	4419	4419
+Japanese GWAS (JPN1)	Japanese (JPN)	Summary Stats			Tier 2	GRCh38 (hg38)		4428				Liu, Liu, Gao et al., Nat Genet 2023 (PMID 37156999)	3382	1034	1590	1769	TOPMed	1034	1034
+IBD_Shanghai (SHA1)	Chinese (CHN)	Summary Stats	ASA (GSA-Asia)		Tier 2	GRCh38 (hg38)		11367				Liu, Liu, Gao et al., Nat Genet 2023 (PMID 37156999)	5088	6279	2552	2400	TOPMed	6279	6279
+East Asian Immunochip (ICH1)	East Asian (HKG,CHN,KOR,JPN)	Summary Stats	Immunochip		Tier 2	GRCh38 (hg38)		6459				Liu, Liu, Gao et al., Nat Genet 2023 (PMID 37156999)	2735	3724	1611	1124	TOPMed	3724	3724

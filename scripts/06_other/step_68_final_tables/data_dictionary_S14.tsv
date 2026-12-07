@@ -1,0 +1,16 @@
+Column	Description	Value	Meaning
+drugId	Open Targets molecule identifier (ChEMBL), parent compound (salt forms mapped to their parent)	CHEMBLxxxx	
+drug_name	Drug name (Open Targets drug_molecule)	text	
+targetId	Target gene, stable Ensembl identifier	ENSGxxxx	
+gene_name	Target gene symbol: a core candidate effector gene (coloc rank 1, exonic or MR; Table S8)	text	
+actionType	Mechanism of action of the drug on this target, as encoded by Open Targets (drug_mechanism_of_action)	text	e.g. INHIBITOR, ANTAGONIST, AGONIST; NA if no mechanism is annotated
+mechanism_action_hm	Harmonised mechanism of action	activator	activator, agonist, partial agonist, exogenous protein, positive allosteric modulator
+		inhibitor	antagonist, antisense inhibitor, blocker, inhibitor, negative allosteric modulator
+		other	any other or no annotated mechanism
+direction_ibd	Direction of effect of the gene in IBD, from the Wald ratio of IBD risk on the QTL (colocalisation) and from MR	same	IBD risk allele associated with higher expression / protein level
+		opposite	IBD risk allele associated with lower expression / protein level
+		opposite;same	datasets disagree
+		NA	no direction available
+drug_ibd_direction_concordance	Concordance between the direction in IBD and the drug's mechanism of action	1	concordant: drug activator & direction opposite, or drug inhibitor & direction same
+		0	discordant: drug activator & direction same, or drug inhibitor & direction opposite
+		NA	not assessable: mechanism other, or direction conflicting (opposite;same) or missing

@@ -1,0 +1,29 @@
+Column	Description	Value	Meaning
+phenotype	Phenotype analysed	CD	Crohn's disease cases vs controls
+		UC	ulcerative colitis cases vs controls
+HAPLOTYPE	Every position of the disease's final model with the haplotype's amino acid, gene by gene along chromosome 6 (A, C, B, DRB1, DQB1), genes separated by |. Positions are numbered in the mature protein, followed by the one-letter amino acid code	character	x = an amino acid the HLA-TAPAS dictionary does not hold (indel or unknown); <pos>- = none of the position's tested residues (all-absent class)
+ROLE	Haplotype classification	reference	the most frequent haplotype, against which all ORs are estimated (OR fixed at 1; no BETA, SE, CI or P)
+		haplotype	every other haplotype
+FREQ	Haplotype frequency among the samples fitted	numeric	
+OR	Odds ratio of the haplotype against the reference haplotype, from the joint haplotype logistic model (HLA-TAPAS omnibus_test_haplo), adjusted for sex, principal components, genotyping array and the chromosome 6 REGENIE LOCO prediction. OR = exp(BETA)	numeric	1 for the reference
+OR_L95	Lower bound of the Wald 95% confidence interval: exp(BETA - 1.96 x SE)	numeric	NA for the reference
+OR_U95	Upper bound of the Wald 95% confidence interval: exp(BETA + 1.96 x SE)	numeric	NA for the reference
+PVALUE	Wald P-value of the haplotype against the reference	numeric	NA for the reference
+GW_SIG	Genome-wide significance	yes	PVALUE < 5e-8
+		no	PVALUE >= 5e-8
+		NA	reference haplotype
+LABEL	Short description of the haplotype: per gene, the allele name where one is assigned (see <GENE>_ALLELE), otherwise the gene and its residues; class II genes first, genes separated by ;	character	
+[A|C|B|DRB1|DQB1]_RESIDUES	The haplotype's amino acids at that gene's final-model positions: position number (mature protein) followed by the one-letter amino acid code, e.g. 37S 70Q 85A 96E	character	x = an amino acid the HLA-TAPAS dictionary does not hold (indel or unknown); NA if the disease's final model has no position in that gene (C for CD)
+[A|C|B|DRB1|DQB1]_ALLELE	Classical two-field allele(s) compatible with the residues, i.e. carrying them at every one of that gene's positions (HLA-TAPAS amino acid dictionary, IMGT/HLA 3.32.0), ranked by imputed cohort frequency. Written as a single allele, *a or *b, or mostly *a, following <GENE>_ALLELE_BASIS	character	NA where no allele is assigned
+[A|C|B|DRB1|DQB1]_ALLELE_BASIS	How <GENE>_ALLELE was assigned	single	one compatible allele
+		dominant	the top allele makes up >= 90% of the compatible alleles' summed frequency
+		two	the top two together make up >= 90%
+		mostly	the top one makes up >= 50%
+		broad	no allele assigned, described by residues
+		no_allele	a residue no allele carries (x); described by residues
+		note_rarer	the compatible alleles are rarer in sum than the haplotype, so imputed allele and residue calls disagree; described by residues
+		NA	the disease's final model has no position in that gene
+NOTES	Flags per gene: no_allele and note_rarer cases, and positions left unconstrained (the haplotype's all-absent residue class at that position, so the gene's alleles are not restricted there)	character	NA if no flag
+BETA	Log odds ratio against the reference haplotype	numeric	NA for the reference
+SE	Standard error of BETA	numeric	NA for the reference
+HAPLO_ID	Haplotype number in the joint haplotype fit (row of the HLA-TAPAS .haplo.txt output)	integer	

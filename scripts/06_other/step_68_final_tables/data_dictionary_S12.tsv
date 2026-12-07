@@ -1,0 +1,25 @@
+Column	Description	Value	Meaning
+pathway	MSigDB gene set name (Hallmark or C2 canonical pathway)	text	
+subcategory	MSigDB sub-collection	H	Hallmark
+		CP	canonical pathways (other)
+		CP:BIOCARTA	BioCarta
+		CP:KEGG	KEGG
+		CP:PID	Pathway Interaction Database
+		CP:REACTOME	Reactome
+		CP:WIKIPATHWAYS	WikiPathways
+size	Number of pathway genes in the background (protein-coding genes in the IBD regions +/- 500 kb)	integer	
+significant_in	Phenotype(s) in which the pathway is enriched with the core genes (padj_core < 0.05, Table S11)	both	CD and UC
+		CD	CD only
+		UC	UC only
+padj_core_[cd|uc]	Enrichment P-value of the core genes (exonic, MR or coloc rank 1) of that phenotype, Benjamini-Hochberg adjusted (Table S11)	numeric	
+fold_enrichment_core_[cd|uc]	Fold enrichment of the core genes of that phenotype in the pathway (Table S11)	numeric	
+overlap_genes_core_[cd|uc]	Core genes of that phenotype in the pathway	GENE|GENE|...	| separated
+n_[cd|uc]_only_in_pathway_[core|all]	Number of genes specific to CD (CD-only: from CD but not UC signals) or to UC in the pathway; core genes (main) or all candidate effector genes (sensitivity)	integer	
+[cd|uc]_only_genes_in_pathway_[core|all]	CD-only or UC-only genes in the pathway	GENE|GENE|...	| separated; NA = none
+fisher_or_[core|all]	Odds ratio of Fisher's exact test of (in pathway or not) x (CD-only or UC-only gene), within the background	numeric	> 1 = larger share of CD-only than UC-only genes in the pathway; < 1 = the reverse; Inf / 0 when one group has no gene in the pathway
+fisher_p_[core|all]	P-value of the Fisher's exact test (CD vs UC)	numeric	
+fisher_fdr_[core|all]	Fisher P-value adjusted (Benjamini-Hochberg) across the pathways of this table	numeric	< 0.05 = different between CD and UC
+fisher_more_in	Phenotype with the larger share of its specific core genes in the pathway (from fisher_or_core)	CD	odds ratio > 1
+		UC	odds ratio < 1
+		none	no CD-only or UC-only core gene in the pathway
+		equal	odds ratio = 1

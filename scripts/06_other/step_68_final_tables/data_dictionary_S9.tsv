@@ -1,0 +1,42 @@
+Column	Description	Value	Meaning
+gene_name	Gene encoding the plasma protein (pQTL dataset annotation)	text	
+phenotype	GWAS phenotype of the MR outcome	IBD	inflammatory bowel disease
+		CD	Crohn's disease
+		UC	ulcerative colitis
+pqtl_source	Plasma pQTL dataset providing the instruments (exposure)	deCODE	deCODE, SomaScan (Eldjarn et al. 2023)
+		UKB-PPP	UK Biobank Pharma Proteomics Project, Olink [reference to confirm]
+pqtl_assay	Protein assay (pQTL summary statistics file), as named by the pQTL study	text	
+n_instruments	Number of independent pQTL instruments used by GSMR (genome-wide: cis and trans; clumped at LD r2 < 0.01)	integer	
+beta_mr	MR effect size (GSMR bxy): log odds ratio of the phenotype per standard deviation of plasma protein level	numeric	
+se_mr	Standard error of beta_mr	numeric	
+p_mr	P-value of beta_mr	numeric	
+q_mr	q-value of p_mr (Storey), computed per phenotype and pQTL dataset over all proteins tested with at least 10 instruments; results with q < 0.05 are listed	numeric	
+direction_effect_mr	Direction of effect from MR	same	higher plasma protein level, higher risk (beta_mr > 0)
+		opposite	higher plasma protein level, lower risk (beta_mr < 0)
+n_instruments_reverse_mr	Reverse MR (phenotype -> protein): number of GWAS instruments	integer	
+beta_reverse_mr	Reverse MR effect size (GSMR bxy): standard deviations of protein level per log odds of the phenotype	numeric	
+se_reverse_mr	Standard error of beta_reverse_mr	numeric	
+p_reverse_mr	P-value of beta_reverse_mr	numeric	
+q_reverse_mr	q-value of p_reverse_mr (Storey), per phenotype; results with q >= 0.05 are listed (no evidence of reverse causation)	numeric	
+ibd_regions	IBD association region(s) containing the gene (chr_start_end, build 38), ';'-separated	text	
+linked_to_signal	At least one MR instrument (or the index variant itself) in strong LD (r2 > 0.6, European ancestry) with the index variant of an association signal (Table S2)	1	yes
+		0	no
+linked_index_variants	Index variant(s) of the linked signal(s), ';'-separated (chr:pos:ref:alt, build 38)	text	NA if linked_to_signal is 0
+linked_signal_phenotypes	Phenotype of each linked signal (Table S2), in the order of linked_index_variants	text	NA if linked_to_signal is 0
+linked_instruments_r2	index variant|MR instrument|r2 for each linked pair, ';'-separated	text	NA if linked_to_signal is 0
+coloc	The gene colocalises with an IBD, CD or UC association signal in any QTL dataset (Table S8)	1	yes
+		0	no
+coloc_rank1	The gene is ranked first among the colocalising genes of one of its signals (Table S8)	1	yes
+		0	no
+		NA	no colocalisation
+coloc_qtl_types	QTL type(s) of the colocalising datasets, ';'-separated	eQTL	gene expression (including microarray)
+		pQTL	protein level (plasma)
+		NA	no colocalisation
+coloc_index_variants	Index variant(s) of the signal(s) the gene colocalises with, ';'-separated	text	NA if no colocalisation
+coloc_direction	Direction of effect from colocalisation (Wald ratio of disease risk on the QTL, Table S8)	same	risk allele associated with higher expression / protein level
+		opposite	risk allele associated with lower expression / protein level
+		opposite;same	QTL datasets disagree
+		NA	no colocalisation
+direction_concordance_mr_coloc	Agreement between direction_effect_mr and coloc_direction	1	same direction
+		0	different direction
+		NA	no colocalisation, or colocalisation directions disagree (opposite;same)

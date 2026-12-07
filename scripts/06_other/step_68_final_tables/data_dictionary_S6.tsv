@@ -1,0 +1,44 @@
+Column	Description	Value	Meaning
+phenotype	Phenotype analysed	CD	Crohn's disease cases vs controls
+		UC	ulcerative colitis cases vs controls
+ANC	Ancestry of the sample set	EUR	European
+ROUND	Round of the stepwise conditional omnibus search. Round 0 is unconditional; round R conditions on the positions selected in rounds 0 to R-1. The last round of each phenotype is the one that stopped the search (SELECTED = no)	integer	
+GENE	HLA gene of the amino acid position tested in this round	A|C|B|DRB1|DQA1|DQB1|DPA1|DPB1	
+AA_POS	Amino acid position within the mature protein	integer	
+POS	Genomic position of the amino acid marker (hg19, bp)	integer	
+EXON	Exon that encodes the position, read from the marker name	exon<n>	
+RESIDUE	Amino acid residue (one-letter code) at the tested position	character	x = an amino acid the HLA-TAPAS dictionary does not hold (indel or unknown)
+MARKER	Marker ID	AA_<GENE>_<AA_POS>_<POS>_<EXON>_<RESIDUE>	
+FREQ	Frequency of the full joint haplotype in HAPLO (tested residue plus its background) in the analysed samples	numeric	NA if the marker has no haplotype row (HAPLO_ROW = no)
+BETA	Effect of this haplotype relative to the reference haplotype that was dropped (see BASELINE), from the omnibus logistic model	numeric	log odds ratio; NA if HAPLO_ROW = no
+OR	Odds ratio, exp(BETA)	numeric	NA if HAPLO_ROW = no
+SE	Standard error of BETA	numeric	NA if HAPLO_ROW = no
+PVALUE	P-value for this haplotype's effect versus the reference haplotype	numeric	NA if HAPLO_ROW = no
+OMNIBUS_PVALUE	Omnibus likelihood-ratio test P-value for the whole position in this round: the joint haplotype including the position, tested against the haplotype of the conditioned positions alone, with covariates. All rows of a round share it	numeric	
+AF_VCF	Frequency of the single marker, computed over the samples in the phased VCF. A per-marker frequency, not a joint-haplotype frequency	numeric	NA if the marker is not in the VCF
+AR2_VCF	Imputation quality: Beagle allelic R2 from the VCF INFO field	numeric	NA if the marker is not in the VCF
+HAPLO_ROW	Whether the marker appears in a tested haplotype row	yes	in a tested haplotype
+		no	not in any tested haplotype (REASON says why)
+REASON	Why a marker has no haplotype row	NA	the marker has a haplotype row (HAPLO_ROW = yes)
+		reference	round 0 only: the residue was the dropped reference
+		no_haplotype	AF above the threshold, but every joint haplotype carrying the marker was either MAF-filtered or was the dropped reference (the two cases cannot be told apart)
+		below_maf	AF below the MAF threshold (0.005)
+		not_in_vcf	marker missing from the VCF
+		haplo_no_tested_field	the haplotype string could not be parsed
+SELECTED	Whether the round's position was selected: OMNIBUS_PVALUE < 1e-5, the stopping threshold of the stepwise search. The final models were later pruned at 5e-8 by backward elimination	yes	selected
+		no	not selected (the round that stopped the search)
+TIER	Strength of a selected round against a sequential threshold (1e-5 / number of rounds)	robust	OMNIBUS_PVALUE <= 1e-5 / number of rounds
+		marginal	selected, but OMNIBUS_PVALUE above 1e-5 / number of rounds
+		NA	round not selected
+BASELINE	The reference haplotype that was dropped	<residue>	round 0: the reference residue
+		none	round 0: the all-absent haplotype
+		joint_dropped	round >= 1: a joint haplotype across all conditioned positions, whose identity cannot be recovered from this table
+BASELINE_FREQ	Frequency of the reference haplotype	numeric	round 0: 1 - sum of AF_VCF, or the reference residue's AF
+		<=x	round >= 1: an upper bound (1 - sum of FREQ), because it also includes the MAF-filtered haplotypes
+OMNIBUS_PCTEXP	Nagelkerke pseudo-R2 (%) of the position over the round's base model (conditioned haplotype + covariates). It is incremental: not the position's own variance explained, and not comparable across rounds	numeric	
+HAPLO	The full joint haplotype: comma-separated markers at the tested position and all conditioned positions. Round 0 has one marker	character	NA if HAPLO_ROW = no
+N_POS	Number of positions in HAPLO	integer	NA if HAPLO_ROW = no
+BACKGROUND	HAPLO without the tested marker, i.e. the residues at the conditioned positions. Group on this column to compare one residue across backgrounds	character	NA in round 0 and if HAPLO_ROW = no
+N_COND	Number of positions conditioned on in this round	integer	0 in round 0
+N_HAPLO	Number of distinct joint haplotypes in the round's model for this position, after the MAF filter. The round has N_HAPLO - 1 haplotype rows, because one reference is dropped	integer	
+N_HAPLO_ADD	N_HAPLO minus the number of haplotypes in the conditioned-only model: roughly the number of extra parameters the position adds. It can be negative; a value below N_HAPLO confirms the conditioning reached the omnibus	integer	

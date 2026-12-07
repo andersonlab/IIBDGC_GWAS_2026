@@ -1,0 +1,46 @@
+Column	Description	Value	Meaning
+cohort	S1a: Cohort name (one row per genotyping batch; continuation rows of a cohort repeat its name)	text	
+ancestry	S1a and S1b: ancestry of the samples; in S1a with countries as ISO 3166 alpha-3 codes (European without a code = country not given); in S1b European, South Asian or East Asian (countries in S1a)	text	
+sharable_data	S1a: Data shared with IIBDGC	Genotypes	individual-level genotypes
+		Summary Stats	summary statistics only
+array	S1a: Genotyping array	text	
+array_group	S1a: Array group as curated (data are analysed by genotyping array group, after QC and imputation)	text	
+array_group_merged	S1a: array group the study's samples were merged into for imputation and association analysis (QC pipeline, steps 27-31). S1b: the array group (or Tier 2 dataset) of the row; the key linking the two tables	illumina370|affymetrix6|humanomniexpress|affymetrix500|humancoreexome|humanomni1|quad610|gsa|illuminaexome	Tier 1 array groups
+		UK Biobank|IBD-BioResource (+ Interval Controls)|DAN-IBD_GWAS|DeCode|FinnGen (R10)|Korean GWAS (KOR1)|Japanese GWAS (JPN1)|IBD_Shanghai (SHA1)|East Asian Immunochip (ICH1)	S1b only: Tier 2 datasets (summary statistics), one row per dataset and ancestry; in S1a, Tier 2 rows are NA
+tier	S1a and S1b: data tier. Tier 1 = accessible genotyped data (QC'd and imputed in this study); Tier 2 = only summary statistics released. In S1a carried verbatim as supplied	Text	NA where not given (S1a)
+build	S1a: Genome build of the raw genotyped data	NCBI35 (hg17)|NCBI36 (hg18)|GRCh37 (hg19)|GRCh38 (hg38)	
+n_variants_preqc	S1a: Number of variants before QC (Tier 2: as shared by the study, after its own QC)	integer	NA if not available
+n_samples_preqc	S1a: Number of samples before QC (Tier 2: as shared by the study, after its own QC)	integer	
+note	S1a: Relationship to other batches (overlapping cohorts, batches contained in others) and batch content	text	NA if none
+reference	S1a: Publication describing the data (Tier 2)	text	NA if not given
+imputation_panel	S1a and S1b: Imputation reference panel (Tier 1: imputed in this study; Tier 2: as used by the study)	text	sequencing data = whole-genome sequenced samples or a population-specific sequencing panel; NA if not given
+qc_study	S1a: Study name in the QC pipeline. Several batches can belong to one QC study; their counts are split by sample membership where the batch can be identified	text	NA for Tier 2
+counts_shared_rows	S1a: Number of rows sharing the same counts (batches of one QC study that cannot be told apart); do not sum the counts of these rows	integer	1 = counts specific to this row; NA for Tier 2
+n_samples_postqc	S1a: Samples after per-study sample and variant QC (call rate, sex check, heterozygosity, HWE)	integer	NA for Tier 2
+n_dup_within_study	S1a: Samples removed as duplicates or monozygotic twins within the study (KING kinship > 0.354; discordant phenotype: all copies removed, otherwise the copy with lower missingness kept)	integer	NA for Tier 2
+n_dup_across_studies	S1a: Samples removed as duplicates or monozygotic twins of a sample in another study (KING kinship > 0.45). Discordant phenotype: all copies removed. Otherwise kept: the copy in the more recent genotyping effort, then on the higher-quality array, then by cohort-specific rules, then the copy with lower missingness	integer	NA for Tier 2
+duplicate_resolution	S1a: Where the cross-study duplicates of this batch were kept (from the KING table of all post-QC samples, duplicate pairs = kinship > 0.45): 'fully contained in X' when every sample of the batch was kept in X; counts kept per other cohort; samples removed from all studies (discordant phenotype); samples with no duplicate pair in the KING table (expected none); and the cohorts whose duplicates were kept in this batch	text	NA if no cross-study duplicates; NA for Tier 2
+n_samples_postqc_dedup	S1a: Samples after QC and removal of duplicates within and across studies (all ancestries)	integer	NA for Tier 2
+n_variants_postqc	S1a: Variants after QC (QC study level, build 37)	integer	NA for Tier 2
+n_samples_eur_postqc_preimp	S1a: European-ancestry samples after QC and deduplication, before imputation	integer	NA for Tier 2
+n_variants_eur_postqc_preimp	S1a: Variants in the European post-QC, pre-imputation data of the study (QC study level)	integer	NA for Tier 2
+n_related_across_arrays	S1a: European samples removed as relatives (KING kinship > 0.177, first degree or closer) of a sample in another array group; the sample on the higher-priority array was kept (GSA > Affymetrix 6.0 > HumanCoreExome > Affymetrix 500K > HumanOmni1 > Quad610 > Illumina 550 > Illumina 370 > Illumina Exome)	integer	NA for Tier 2
+n_excluded_other	S1a: European samples excluded before association for other reasons: Finnish studies (overlap with FinnGen), Johns Hopkins samples, undetermined sex, no phenotype or incomplete covariates	integer	NA for Tier 2
+n_analysed	S1a and S1b: samples in the IBD association analysis (Tier 1: European samples in REGENIE; Tier 2: IBD cases + controls as used in the meta-analysis)	integer	NA if not available
+cohorts	S1b: Cohorts / batches analysed in this array group (Table S1a)	text	; separated
+n_samples_postqc_preimp	S1b: European samples of the array group after QC and deduplication, before imputation	integer	NA for Tier 2
+n_variants_postqc_preimp	S1b: Variants genotyped in all studies of the array group after QC (the imputation input)	integer	NA for Tier 2
+n_no_pheno	S1b: Samples excluded without phenotype	integer	NA for Tier 2
+n_finnish	S1b: Samples of Finnish studies excluded (overlap with FinnGen)	integer	NA for Tier 2
+n_duplicates	S1b: Samples excluded as duplicates of a sample kept in another study	integer	NA for Tier 2
+n_jh	S1b: Johns Hopkins samples excluded	integer	NA for Tier 2
+n_related	S1b: Relatives (kinship > 0.177) excluded across array groups, kept on the higher-priority array	integer	NA for Tier 2
+n_sex0	S1b: Samples with undetermined sex excluded	integer	NA for Tier 2
+n_[ibd|cd|uc]_cases	S1b: Analysed cases: IBD, Crohn's disease or ulcerative colitis	integer	Tier 2: as used in the meta-analysis; NA if the phenotype was not analysed
+n_[ibd|cd|uc]_controls	S1b: Analysed controls in the IBD, Crohn's disease or ulcerative colitis analysis	integer	Tier 2: as used in the meta-analysis; NA if the phenotype was not analysed
+n_female	S1b: Analysed females (IBD analysis)	integer	NA if not available
+n_male	S1b: Analysed males (IBD analysis)	integer	NA if not available
+n_variants_regenie_step1	S1b: Variants in REGENIE step 1 (genotyped, post-QC, LD-pruned)	integer	NA if not available
+n_variants_postimp_[ibd|cd|uc]	S1b: Imputed variants tested in REGENIE step 2 for IBD, CD or UC (INFO >= 0.4, MAF >= 0.001, HWE)	integer	NA if not available or the phenotype was not analysed
+lambda_gc_[ibd|cd|uc]	S1b: Genomic inflation factor (lambda GC) for IBD, CD or UC	numeric	NA if not available
+lambda_gc1000_[ibd|cd|uc]	S1b: Lambda GC scaled to 1,000 cases and 1,000 controls	numeric	NA if not available

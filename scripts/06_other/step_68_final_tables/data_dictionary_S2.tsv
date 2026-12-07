@@ -1,0 +1,48 @@
+Column	Description	Value	Meaning
+MarkerName	Lead variant of the independent signal	chr[1-22]:position:A1:A2	chromosome, build 38 position, allele 1 (reference) and allele 2 (alternative)
+updated_region	IBD region containing the signal	[1-22]_start_end	chromosome, build 38 start and end position
+bJ_[cd|ibd|uc]	Conditional (joint) effect size of the A2 allele, adjusted for the other independent signals (COJO joint model)	numeric	log odds ratio
+bJ_se_[cd|ibd|uc]	Standard error of the conditional (joint) effect size	numeric	
+pJ_[cd|ibd|uc]	P-value of the conditional (joint) effect size	numeric	
+phenotype	Phenotype assignment of the signal by likelihood modelling	CD	associated with CD only
+		UC	associated with UC only
+		IBD_unsaturated	associated with CD and UC, no evidence for different effect sizes
+		IBD_saturated	associated with CD and UC, evidence for different effect sizes
+previously_reported	Whether the signal was previously reported	TRUE	previously reported signal (including new signals that tag a previously reported exonic variant)
+		FALSE	not previously reported
+chr	Chromosome	[1-22]	
+dbsnp154_eur_tier_1	dbSNP (build 154) rsID of the lead variant	text	
+Position_b38_[eur_tier_1|eur_tier_2|sas|eur_tier_2_eas_sas|eas]	Position of the lead variant (build 38) in the dataset	numeric	dataset suffixes, used in all column groups below:
+		eur_tier_1	European ancestry, tier 1 cohorts
+		eur_tier_2	European ancestry, tier 1 and tier 2 cohorts
+		sas	South Asian ancestry
+		eas	East Asian ancestry (SiKJ)
+		eur_tier_2_eas_sas	multi-ancestry: European tier 2, East Asian and South Asian, fixed-effect meta-analysis
+A1_[eur_tier_1|eur_tier_2|sas|eur_tier_2_eas_sas|eas]	Allele 1 (reference allele)	[A|C|G|T]	
+A2_[cd_eur_tier_1|eur_tier_2|sas|eur_tier_2_eas_sas|eas]	Allele 2 (alternative allele); effect sizes refer to this allele	[A|C|G|T]	
+BETA_[cd|ibd|uc]_[eur_tier_1|eur_tier_2|sas|eur_tier_2_eas_sas|eas]	Meta-analysis effect size of the A2 allele (METAL)	numeric	log odds ratio
+SE_[cd|ibd|uc]_[eur_tier_1|eur_tier_2|sas|eur_tier_2_eas_sas|eas]	Meta-analysis standard error (METAL)	numeric	
+P-value_[cd|ibd|uc]_[eur_tier_1|eur_tier_2|sas|eur_tier_2_eas_sas|eas]	Meta-analysis P-value (METAL)	numeric	
+Direction_ed_[cd|ibd|uc]_[eur_tier_1|eur_tier_2|sas|eur_tier_2_eas_sas]	Direction of the effect in each meta-analysed study (METAL)	[+|-|?] per study	+ positive effect of A2, - negative, ? variant missing in the study
+HetISq_[cd|ibd|uc]_[eur_tier_1|eur_tier_2|sas|eur_tier_2_eas_sas]	I-squared of the heterogeneity test of effect sizes (METAL)	numeric	
+HetChiSq_[cd|ibd|uc]_[eur_tier_1|eur_tier_2|sas|eur_tier_2_eas_sas]	Chi-squared statistic of the heterogeneity test of effect sizes (METAL)	numeric	
+HetDf_[cd|ibd|uc]_[eur_tier_1|eur_tier_2|sas|eur_tier_2_eas_sas]	Degrees of freedom of the heterogeneity test (METAL)	numeric	
+HetPVal_[cd|ibd|uc]_[eur_tier_1|eur_tier_2|sas|eur_tier_2_eas_sas]	P-value of the heterogeneity test (METAL)	numeric	
+rate_Neff_[cd|ibd|uc]_[eur_tier_1|eur_tier_2|sas|eur_tier_2_eas_sas]	Effective sample size of the studies contributing to the variant, as a fraction of the total effective sample size of the meta-analysis	numeric	0-1
+Position_eur_tier_2_eas_sas_mrmega	Position (build 38) in the MR-MEGA multi-ancestry meta-analysis, CD	numeric	
+Position_[ibd|uc]_eur_tier_2_eas_sas_mrmega	Position (build 38) in the MR-MEGA multi-ancestry meta-analysis, IBD and UC	numeric	
+NEA_eur_tier_2_eas_sas_mrmega	Non-effect allele in the MR-MEGA meta-analysis, CD	[A|C|G|T]	
+NEA_[ibd|uc]_eur_tier_2_eas_sas_mrmega	Non-effect allele in the MR-MEGA meta-analysis, IBD and UC	[A|C|G|T]	
+EA_eur_tier_2_eas_sas_mrmega	Effect allele in the MR-MEGA meta-analysis, CD	[A|C|G|T]	
+EA_[ibd|uc]_eur_tier_2_eas_sas_mrmega	Effect allele in the MR-MEGA meta-analysis, IBD and UC	[A|C|G|T]	
+P-value_association_[cd|ibd|uc]_eur_tier_2_eas_sas_mrmega	Association P-value from MR-MEGA	numeric	
+chisq_ancestry_het_[cd|ibd|uc]_eur_tier_2_eas_sas_mrmega	Chi-squared statistic of the heterogeneity in effect sizes attributed by MR-MEGA to ancestry	numeric	
+P-value_ancestry_het_[cd|ibd|uc]_eur_tier_2_eas_sas_mrmega	P-value of the heterogeneity in effect sizes attributed by MR-MEGA to ancestry	numeric	
+P-value_residual_het_[cd|ibd|uc]_eur_tier_2_eas_sas_mrmega	P-value of the residual (non-ancestry) heterogeneity in effect sizes, MR-MEGA	numeric	
+exonic_variant_in_ld	Exonic variant validated by IIBDGC WES assigned to the signal: in LD with the lead variant (r2 >= 0.6), or (HGFAC:R509H, BTBD8:V60I) in a fine-mapping credible set and assigned to the lead variant of the same region with the highest LD (Table S10)	MarkerName|MarkerName|LD_r2	exonic variant, lead variant and their LD r2 (e.g. chr12:40426406:G:A|chr12:40426830:T:G|0.999); several exonic variants separated by ;; NA = no exonic variant in LD
+exonic_variant_in_ld_gene_aac	Gene and amino acid change of the exonic variant	GENE:amino acid change	e.g. NXPE1:G353R; ; separated as above
+exonic_variant_in_ld_status	Whether the exonic variant was reported as associated with IBD before this study (as classified by the IIBDGC exome sequencing study)	Reported_variant	previously reported as associated with IBD
+		Novel_variant	not previously reported as associated with IBD; several separated by ;, in the order of exonic_variant_in_ld
+A2FREQ_[cd|ibd|uc]_[eur_tier_2|sas_tier_2|eas]	Allele 2 frequency, cases and controls combined	numeric	
+A2FREQ_CASES_[cd|ibd|uc]_[eur_tier_2|sas_tier_2]	Allele 2 frequency, cases only	numeric	
+A2FREQ_CONTROLS_[cd|ibd|uc]_[eur_tier_2|sas_tier_2]	Allele 2 frequency, controls only	numeric	

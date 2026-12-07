@@ -1,0 +1,10 @@
+Column	Description	Value	Meaning
+phenotype	Phenotype analysed	CD	Crohn's disease cases vs controls
+		UC	ulcerative colitis cases vs controls
+gene	HLA gene	HLA-[A|B|C|DRB1|DQA1|DQB1|DPB1]	
+allele	Classical HLA allele, four-digit (two-field) resolution, imputed with HIBAG	GENE*xx:xx	e.g. DRB1*01:03
+AF	Allele frequency over all arrays, cases and controls (sample-size weighted)	numeric	
+BETA	Marginal (unconditional) association: effect size per copy of the allele, fixed-effect meta-analysis across arrays	numeric	log odds ratio
+SE	Standard error of BETA	numeric	
+P	P-value of the marginal association	numeric	
+P_HET	Cochran's Q heterogeneity P-value across arrays, marginal association	numeric	NA when one array contributes

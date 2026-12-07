@@ -1,0 +1,28 @@
+Column	Description	Value	Meaning
+cohort	Cohort name (one row per genotyping batch; continuation rows of a cohort repeat its name)	text	
+ancestry	Ancestry and country of the samples	text	countries as ISO 3166 alpha-3 codes; European without a code = country not given
+sharable_data	Data shared with IIBDGC	Genotypes	individual-level genotypes
+		Summary Stats	summary statistics only
+array	Genotyping array	text	
+array_group	Array group as curated (data are analysed by genotyping array group, after QC and imputation)	text	
+array_group_merged	Array group the study's samples were merged into for imputation and association analysis (QC pipeline, steps 27-31); its analysed numbers are in Table S1b	illumina370|affymetrix6|humanomniexpress|affymetrix500|humancoreexome|humanomni1|quad610|gsa|illuminaexome	NA for Tier 2
+tier	Data tier, as supplied: Tier 1 = accessible genotyped data; Tier 2 = only summary statistics released	text	carried verbatim; NA where not given
+build	Genome build of the raw genotyped data	NCBI35 (hg17)|NCBI36 (hg18)|GRCh37 (hg19)|GRCh38 (hg38)	
+n_variants_preqc	Number of variants before QC (Tier 2: as shared by the study, after its own QC)	integer	NA if not available
+n_samples_preqc	Number of samples before QC (Tier 2: as shared by the study, after its own QC)	integer	
+note	Relationship to other batches (overlapping cohorts, batches contained in others) and batch content	text	NA if none
+reference	Publication describing the data (Tier 2)	text	NA if not given
+imputation_panel	Imputation reference panel (Tier 1: imputed in this study; Tier 2: as used by the study)	text	sequencing data = whole-genome sequenced samples or a population-specific sequencing panel; NA if not given
+qc_study	Study name in the QC pipeline. Several batches can belong to one QC study; their counts are split by sample membership where the batch can be identified	text	NA for Tier 2
+counts_shared_rows	Number of rows sharing the same counts (batches of one QC study that cannot be told apart); do not sum the counts of these rows	integer	1 = counts specific to this row; NA for Tier 2
+n_samples_postqc	Samples after per-study sample and variant QC (call rate, sex check, heterozygosity, HWE)	integer	NA for Tier 2
+n_dup_within_study	Samples removed as duplicates or monozygotic twins within the study (KING kinship > 0.354; discordant phenotype: all copies removed, otherwise the copy with lower missingness kept)	integer	NA for Tier 2
+n_dup_across_studies	Samples removed as duplicates or monozygotic twins of a sample in another study (KING kinship > 0.45). Discordant phenotype: all copies removed. Otherwise kept: the copy in the more recent genotyping effort, then on the higher-quality array, then by cohort-specific rules, then the copy with lower missingness	integer	NA for Tier 2
+duplicate_resolution	Where the cross-study duplicates of this batch were kept (from the KING table of all post-QC samples, duplicate pairs = kinship > 0.45): 'fully contained in X' when every sample of the batch was kept in X; counts kept per other cohort; samples removed from all studies (discordant phenotype); samples with no duplicate pair in the KING table (expected none); and the cohorts whose duplicates were kept in this batch	text	NA if no cross-study duplicates; NA for Tier 2
+n_samples_postqc_dedup	Samples after QC and removal of duplicates within and across studies (all ancestries)	integer	NA for Tier 2
+n_variants_postqc	Variants after QC (QC study level, build 37)	integer	NA for Tier 2
+n_samples_eur_postqc_preimp	European-ancestry samples after QC and deduplication, before imputation	integer	NA for Tier 2
+n_variants_eur_postqc_preimp	Variants in the European post-QC, pre-imputation data of the study (QC study level)	integer	NA for Tier 2
+n_related_across_arrays	European samples removed as relatives (KING kinship > 0.177, first degree or closer) of a sample in another array group; the sample on the higher-priority array was kept (GSA > Affymetrix 6.0 > HumanCoreExome > Affymetrix 500K > HumanOmni1 > Quad610 > Illumina 550 > Illumina 370 > Illumina Exome)	integer	NA for Tier 2
+n_excluded_other	European samples excluded before association for other reasons: Finnish studies (overlap with FinnGen), Johns Hopkins samples, undetermined sex, no phenotype or incomplete covariates	integer	NA for Tier 2
+n_analysed	Samples in the association analysis: Tier 1 European samples (REGENIE); Tier 2 IBD cases + controls	integer	Tier 2: as shared by the study and used in the meta-analysis; NA if not available

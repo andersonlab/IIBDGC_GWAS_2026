@@ -1,0 +1,22 @@
+Column	Description	Value	Meaning
+phenotype	Phenotype whose candidate effector genes are tested	IBD	all candidate effector genes
+		CD	genes from IBD and CD signals
+		UC	genes from IBD and UC signals
+pathway	MSigDB gene set name	text	
+category	MSigDB collection	H	Hallmark
+		C2	curated gene sets (canonical pathways only)
+subcategory	MSigDB sub-collection	H	Hallmark
+		CP	canonical pathways (other)
+		CP:BIOCARTA	BioCarta
+		CP:KEGG	KEGG
+		CP:PID	Pathway Interaction Database
+		CP:REACTOME	Reactome
+		CP:WIKIPATHWAYS	WikiPathways
+size	Number of pathway genes in the background (protein-coding genes in the IBD regions +/- 500 kb)	integer	
+n_genes_[core|all]	Number of genes tested: core genes (exonic, MR or coloc rank 1; main analysis) or all candidate effector genes (sensitivity analysis)	integer	
+overlap_[core|all]	Number of tested genes in the pathway	integer	
+fold_enrichment_[core|all]	Observed over expected overlap: (overlap / tested genes in the background) / (size / background genes)	numeric	
+pval_[core|all]	Over-representation P-value (hypergeometric test, fgsea::fora)	numeric	
+padj_[core|all]	P-value adjusted for the number of pathways (Benjamini-Hochberg), within phenotype	numeric	< 0.05 = significant
+overlap_genes_[core|all]	Tested genes in the pathway	GENE|GENE|...	| separated; NA = no overlap
+overlap_genes_[core|all]_novel	Overlapping genes without genetic association evidence for IBD in Open Targets (otar_evidence_genetic_association = 0)	GENE|GENE|...	| separated; NA = none

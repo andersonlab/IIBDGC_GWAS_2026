@@ -1,0 +1,93 @@
+Column	Description	Value	Meaning
+list_genes	Gene symbol	text	
+independent_index_variants	Lead variant ID of the signal(s) linked to the effector gene	MarkerName;MarkerName	; separated when several signals
+mr	Signal - gene linked through Mendelian randomization	0	No
+		1	Yes
+exonic	Signal - gene linked through the integration of validated exonic variants	0	No
+		1	Yes
+coloc	Signal - gene linked through colocalization analyses	0	No
+		1	Yes
+coloc_rank1	Effector gene labelled as rank 1 (largest tissue / cell type enrichment) at >= 1 of its signals	0	No
+		1	Yes
+high_priority	High-priority candidate effector gene: coloc_rank1, mr or exonic is 1	0	No (colocalization only, not rank 1 at any of its signals)
+		1	Yes
+coloc_signals	Signals at which the gene colocalizes	MarkerName;MarkerName	; separated, same order as n_coloc_genes_signal and coloc_signal_type; NA if not a coloc gene
+n_coloc_genes_signal	Number of colocalizing genes at each of those signals	integer;integer	
+coloc_signal_type	Type of each of those signals	sole	only one colocalizing gene
+		tied	several colocalizing genes, all sharing the top score
+		ranked	several colocalizing genes with different scores
+coloc_sole_gene	Only colocalizing gene at >= 1 of its signals	0	No (colocalizing gene at multi-gene signals only)
+		1	Yes
+		NA	not a colocalizing gene
+evidence_cell_types_tissues	Major cell types and tissues the QTL evidence comes from: the categories of the QTL datasets the gene colocalises with, plus Blood plasma for MR (plasma pQTLs, deCODE and UKB). Cell types for cell-type-resolved data (single-cell clusters, sorted or purified cells, cell lines), tissues for bulk data and unannotated single cells; ; separated, in the order listed here	T cells	CD4+, CD8+, regulatory, helper, memory, gamma-delta T cells and IBDverse T cell clusters
+		NK cells	NK cells
+		B cells	B cells, memory B cells, plasmablasts and plasma cells, lymphoblastoid cell lines (LCL)
+		Myeloid cells	monocytes, macrophages (incl. stimulated), neutrophils, IBDverse myeloid and mast cell clusters
+		Platelets	platelets
+		Haematopoietic progenitors	haematopoietic precursor cells
+		Epithelial cells	colonocytes, enterocytes, secretory, stem and other epithelial clusters (IBDverse)
+		Mesenchymal cells	intestinal mesenchymal clusters (IBDverse)
+		Fibroblasts	cultured fibroblasts
+		Blood	bulk whole blood (eQTL) and unannotated blood cells
+		Blood plasma	circulating proteins: pQTL colocalisation and MR (plasma pQTLs)
+		Intestine	bulk ileum, colon, rectum, small intestine, intestinal mucosa and unannotated intestinal cells
+		Oesophagus/stomach	bulk oesophagus and stomach
+		Artery	bulk artery
+		Thyroid	bulk thyroid
+		NA	no colocalisation and no MR (exonic evidence only)
+otar_evidence	Gene linked to IBD|CD|UC phenotypes (by any source) at the Open Targets platform	0	No
+		1	Yes
+otar_evidence_genetic_association	Gene linked to IBD|CD|UC phenotypes by genetic association at the Open Targets platform	0	No
+		1	Yes
+otar_evidence_source	Evidence sources at the Open Targets platform	text	| separated, e.g. gwas_credible_sets|europepmc
+n_qtl_datasets_[negative|positive|mixed]	Number of colocalizing QTL datasets with opposite (negative) or same (positive) direction of effect, or both across the dataset's results (mixed), from the beta Wald estimates	integer	NA if not a coloc gene
+direction_effect_mr	Concordance of the direction of the genetic variant on IBD risk and plasma protein levels (beta MR)	same	same direction of effect, IBD risk allele associated with higher plasma protein levels
+		opposite	opposite direction of effect, IBD risk allele associated with lower plasma protein levels
+		opposite;same	both, across phenotypes or datasets
+beta_mr	Mendelian randomization effect size (maximum across phenotypes and datasets)	number	
+direction_effect_colocalization	Concordance of the direction of the genetic variant on IBD risk and on plasma protein | transcription levels, via QTL integration through colocalization analyses and beta Wald estimates	same	same direction of effect, IBD risk allele associated with higher plasma protein levels | levels of transcription of the gene
+		opposite	opposite direction of effect, IBD risk allele associated with lower plasma protein levels | levels of transcription of the gene
+		opposite;same	both, across QTL datasets
+direction_effect_combined	Direction of effect from colocalization and Mendelian randomization combined	same / opposite	as above
+		opposite;same	the two (or the datasets within one) disagree
+ligand_gene	Gene listed as a ligand (from established ligand-receptor pairs, CellTalkDB)	0	No
+		1	Yes
+receptor_gene	Gene listed as a receptor (from established ligand-receptor pairs, CellTalkDB)	0	No
+		1	Yes
+protein_complex_gene	Gene listed as part of a protein complex (CORUM)	0	No
+		1	Yes
+monogenic_ibd	Gene listed as part of a curated list of genes involved in monogenic forms of IBD	0	No
+		1	Yes
+monogenic_effect	Effect of genetic variants reported as associated with monogenic disease	LOF	Loss of function variants associated with monogenic IBD
+monogenic_ibd_pid	Gene listed as part of a curated list of genes involved in monogenic forms of IBD or primary immune deficiencies	0	No
+		1	Yes
+targetId	Ensembl gene ID - linked to gene symbol	ENSGnnnn	
+clinicalPhase	Highest clinical trial phase reported (1-4)	number	1-4 refer to the furthest clinical trial phase reached
+clinicalStatus	Completion status	text	Provides either completion status or exit state
+diseaseFromSource	Disease (indication) as reported by the source	text	
+score	ChEMBL evidence score	number	Scores calculated by ChEMBL which take into account clinical trial phase and completion status
+directionOnTarget	Direction of effect of the drug on its target	text	Loss or gain of function
+drugId	List of Open Targets drug identifiers	text	From ChEMBL bioregistry
+drugMechAction	Drug pharmacological action	text	
+ibd_score	ChEMBL evidence score (specific to IBD, CD or UC)	number	Scores calculated by ChEMBL which take into account clinical trial phase and completion status; 0 when the gene has drugs but none with an IBD, CD or UC indication
+ibd_disease	Disease (indication) as reported by the source (specific to IBD, CD or UC)	text	
+ibd_clinicalPhase	Highest clinical trial phase reported (1-4, specific to IBD, CD or UC)	number	1-4 refer to the furthest clinical trial phase reached
+ibd_clinicalStatus	Completion status (specific to IBD, CD or UC)	text	Provides either completion status or exit state
+ibd_directionOnTarget	Direction of effect of the drug on its target (specific to IBD, CD or UC)	text	Loss or gain of function
+ibd_drugId	List of Open Targets drug identifiers (specific to IBD, CD or UC)	text	From ChEMBL bioregistry
+ibd_drugMechAction	Drug pharmacological action (specific to IBD, CD or UC)	text	
+protein_complex_with_drug	Protein complexes that involve the IBD effector gene and have a listed drug (proteins listed per complex)	GENE;GENE|GENE;GENE	complexes separated by |, proteins by ;
+protein_complex_drug	Drugs targeting any of the proteins of each of those complexes	drug;drug|drug;drug	aligned by position with protein_complex_with_drug: the i-th entry lists the drugs of the i-th complex
+gps_[335|371|495|502|555|565|575|696|714|715|939]	Genetic priority score (GPS) for the phecode, by phecode below	number	NA = missing (not scored)
+		phecode 335	Multiple sclerosis
+		phecode 371	Inflammation of the eye
+		phecode 495	Asthma
+		phecode 502	Postinflammatory pulmonary fibrosis
+		phecode 555	Inflammatory bowel disease and other gastroenteritis and colitis
+		phecode 565	Anal and rectal conditions
+		phecode 575	Other biliary tract disease
+		phecode 696	Psoriasis and related disorders
+		phecode 714	Rheumatoid arthritis and other inflammatory polyarthropathies
+		phecode 715	Other inflammatory spondylopathies
+		phecode 939	Atopic/contact dermatitis due to other or unspecified
+gps_doe_[335|371|495|502|555|565|575|696|714|715|939]	Genetic priority score, directional (GPS-DOE), for the phecode (phecodes as for gps_)	number	NA = missing (not scored, or -99 in the source)
